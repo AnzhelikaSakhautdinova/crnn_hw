@@ -1,0 +1,51 @@
+{
+  "validation_platform": "host CPU, NOT Android emulator",
+  "quantization": "dynamic INT8 MatMul/Gemm/LSTM; Conv remains FP32",
+  "onnxruntime_version": "1.32.0",
+  "bytes": {
+    "captcha_fp32.onnx": 5270626,
+    "captcha_int8.onnx": 2459846
+  },
+  "int8_agreement_with_fp32": 1.0,
+  "accuracy_note": "Agreement is NOT accuracy: samples have no labels in this evaluation.",
+  "operators": {
+    "captcha_fp32.onnx": {
+      "Conv": 3,
+      "Relu": 4,
+      "AveragePool": 3,
+      "Transpose": 5,
+      "Constant": 11,
+      "Reshape": 2,
+      "LayerNormalization": 1,
+      "MatMul": 2,
+      "Add": 2,
+      "Shape": 2,
+      "Gather": 2,
+      "Unsqueeze": 2,
+      "Concat": 2,
+      "Expand": 2,
+      "LSTM": 1
+    },
+    "captcha_int8.onnx": {
+      "Constant": 11,
+      "Conv": 3,
+      "Relu": 4,
+      "AveragePool": 3,
+      "Transpose": 5,
+      "Reshape": 2,
+      "LayerNormalization": 1,
+      "DynamicQuantizeLinear": 2,
+      "Mul": 4,
+      "MatMulInteger": 2,
+      "Cast": 2,
+      "Add": 2,
+      "Shape": 2,
+      "Gather": 2,
+      "Unsqueeze": 2,
+      "Concat": 2,
+      "Expand": 2,
+      "DynamicQuantizeLSTM": 1
+    }
+  },
+  "example_count": 20
+}

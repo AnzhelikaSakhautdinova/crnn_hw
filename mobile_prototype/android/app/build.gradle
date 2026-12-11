@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'org.example.captcha'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'org.example.captcha'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1'
+        testInstrumentationRunner 'org.example.captcha.SmokeInstrumentation'
+    }
+}
+dependencies { implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.23.2' }

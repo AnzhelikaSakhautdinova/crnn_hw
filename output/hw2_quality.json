@@ -1,0 +1,55 @@
+{
+  "runtime": {
+    "provider": "CPUExecutionProvider",
+    "onnxruntime": "1.32.0",
+    "opencv": "5.0.0",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "intra_op_threads": 2
+  },
+  "dataset": {
+    "manifest": "model/finetune_new_types/20260915T102900_241018Z/dataset.parquet",
+    "manifest_sha256": "15167aec8710ae2169df0297a5b38b54c3da8d70c77310551863c969456a47be",
+    "image_directory": "data/new_batch_images",
+    "split": "valid",
+    "source_counts": {
+      "new_batch": 1000
+    },
+    "validation_images": 1000,
+    "run_train_images": 9000,
+    "reference_characters": 5000,
+    "parent_index": "data/v3_synt_joined_ft_prepared_datased.parquet",
+    "parent_index_sha256": "fc0b78b8add4d27cc3353265302be371236e8cae397cdafa5ce45a598f991b19",
+    "validation_hash_overlap_with_parent_index": 0,
+    "limitation": "The finetuning run used this split for checkpoint selection.",
+    "label_policy": "Exact manifest target text, including case, whitespace and punctuation."
+  },
+  "models": {
+    "fp32": {
+      "file": "mobile_prototype/android/app/src/main/assets/captcha_fp32.onnx",
+      "sha256": "e1da9d7843f9bda6615ae06aa830819e14ed57d0eaab9a6280d2f974d294e5d0",
+      "bytes": 5270626,
+      "correct_strings": 997,
+      "exact_match": 0.997,
+      "character_edits": 4,
+      "cer": 0.0008
+    },
+    "int8": {
+      "file": "mobile_prototype/android/app/src/main/assets/captcha_int8.onnx",
+      "sha256": "3b17d169e65a29b9438e3dc5de2a5f59928e1e61e30a4bdfc3d78649f5fdf2cc",
+      "bytes": 2459846,
+      "correct_strings": 997,
+      "exact_match": 0.997,
+      "character_edits": 4,
+      "cer": 0.0008
+    }
+  },
+  "pairwise": {
+    "equal_predictions": 1000,
+    "agreement": 1.0,
+    "both_correct": 997,
+    "only_fp32_correct": 0,
+    "only_int8_correct": 0,
+    "both_incorrect": 3
+  }
+}

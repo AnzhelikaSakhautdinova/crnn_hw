@@ -1,0 +1,16 @@
+{
+  "device_model": "Android SDK built for arm64",
+  "android_api": 35,
+  "abi": "arm64-v8a",
+  "onnxruntime": "1.23.2",
+  "threads": 2,
+  "warmup_runs_per_sample": 3,
+  "measured_runs_per_sample": 20,
+  "emulator_version": "37.4.2",
+  "system_image": "system-images;android-35;default;arm64-v8a (revision 2)",
+  "avd_vcpu": 2,
+  "avd_ram_mib": 2560,
+  "host": "MacBook Pro, Apple M4 Pro, macOS 26.6.2",
+  "debug_apk_bytes": 87208015,
+  "verified_example_count": 5
+}

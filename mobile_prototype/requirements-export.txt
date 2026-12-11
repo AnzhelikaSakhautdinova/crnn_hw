@@ -1,0 +1,10 @@
+# Проверено на Python 3.12, macOS arm64.
+torch==2.14.0
+numpy==2.5.2
+opencv-python-headless==5.0.0.93
+onnx==1.23.2
+onnxruntime==1.32.0
+safetensors==0.8.0
+# Для расчёта качества по Parquet.
+pandas==3.0.5
+pyarrow==25.0.1
